@@ -1,186 +1,147 @@
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+}
+
+:root {
+  color-scheme: light;
   font-family: Arial, sans-serif;
+  color: #172033;
+  background: #eef2f7;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
-  color: #333;
-  max-width: 1200px;
+  max-width: 980px;
   margin: 0 auto;
-  padding: 20px;
-  background-color: #f5f5f5;
+  padding: 24px;
 }
 
 header {
-  text-align: center;
-  padding: 20px 0;
-  margin-bottom: 30px;
-  background-color: #1a237e;
+  margin-bottom: 24px;
+  padding: 32px;
+  border-radius: 18px;
   color: white;
-  border-radius: 5px;
+  background: linear-gradient(135deg, #5b21b6, #2563eb);
 }
 
-header h1 {
-  margin-bottom: 10px;
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 7vw, 3.5rem);
 }
 
 main {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 30px;
-  justify-content: center;
+  display: grid;
+  gap: 20px;
 }
 
-@media (min-width: 768px) {
-  main {
-    grid-template-columns: 2fr 1fr;
-  }
+.panel {
+  padding: 24px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 
-section {
-  background-color: white;
-  padding: 20px;
-  border-radius: 5px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 500px;
+h2 {
+  margin-top: 0;
 }
 
-section h3 {
-  margin-bottom: 20px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #ddd;
-  color: #1a237e;
-}
-
-.activity-card {
-  margin-bottom: 15px;
-  padding: 15px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  background-color: #f9f9f9;
-}
-
-.activity-card h4 {
-  margin-bottom: 10px;
-  color: #0066cc;
-}
-
-.activity-card p {
-  margin-bottom: 8px;
-}
-
-.participants-heading {
-  margin-top: 12px;
-  margin-bottom: 4px;
-  font-weight: bold;
-}
-
-.activity-participants {
-  margin-left: 0;
-  list-style: none;
-  color: #555;
-}
-
-.activity-participants li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.activity-participants .no-participants {
-  color: #777;
-  font-style: italic;
-}
-
-.participant-remove {
-  padding: 2px 8px;
-  background-color: transparent;
-  color: #c62828;
-  font-size: 18px;
-  line-height: 1;
-}
-
-.participant-remove:hover {
-  background-color: #ffebee;
-}
-
-.participant-remove:focus-visible {
-  outline: 2px solid #1a237e;
-  outline-offset: 2px;
-}
-
-.form-group {
-  margin-bottom: 15px;
-}
-
-.form-group label {
+label {
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: 8px;
   font-weight: bold;
 }
 
-.form-group input,
-.form-group select {
+input,
+button {
+  font: inherit;
+}
+
+input {
+  display: block;
   width: 100%;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 16px;
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
 }
 
 button {
-  background-color: #1a237e;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
   color: white;
-  border: none;
-  padding: 10px 15px;
-  font-size: 16px;
-  border-radius: 5px;
+  background: #2563eb;
   cursor: pointer;
-  transition: background-color 0.2s;
 }
 
-button:hover {
-  background-color: #3949ab;
+button:hover:not(:disabled) {
+  background: #1d4ed8;
 }
 
-.message {
-  margin-top: 20px;
-  padding: 10px;
-  border-radius: 4px;
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.status {
+  min-height: 24px;
+  margin: 16px 0 0;
 }
 
 .success {
-  background-color: #e8f5e9;
-  color: #2e7d32;
-  border: 1px solid #a5d6a7;
+  color: #166534;
 }
 
 .error {
-  background-color: #ffebee;
-  color: #c62828;
-  border: 1px solid #ef9a9a;
+  color: #b91c1c;
 }
 
 .info {
-  background-color: #d1ecf1;
-  color: #0c5460;
-  border: 1px solid #bee5eb;
+  color: #1d4ed8;
 }
 
 .hidden {
   display: none;
 }
 
-footer {
-  text-align: center;
-  margin-top: 30px;
+#clips {
+  display: grid;
+  gap: 20px;
+}
+
+.clip-card {
   padding: 20px;
-  color: #666;
+  border: 1px solid #dbe3ef;
+  border-radius: 12px;
+}
+
+.clip-card h3 {
+  margin-top: 0;
+}
+
+.timing {
+  color: #475569;
+}
+
+video {
+  width: 100%;
+  max-height: 540px;
+  border-radius: 10px;
+  background: black;
+}
+
+details {
+  margin-top: 12px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
 }
